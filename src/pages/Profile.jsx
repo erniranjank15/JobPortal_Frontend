@@ -5,10 +5,10 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { confirmToast } from "../components/ConfirmToast";
 import Footer from "../components/Footer";
-
-
-
-const inputClass = "w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500";
+import { Card } from "../components/ui/Card";
+import { Input } from "../components/ui/Input";
+import { Button } from "../components/ui/Button";
+import { Badge } from "../components/ui/Badge";
 
 export default function Profile() {
   const dispatch = useDispatch();
@@ -22,8 +22,10 @@ export default function Profile() {
   const handleProfileUpdate = async (e) => {
     e.preventDefault();
     const res = await dispatch(updateUserProfile(profileForm));
-    if (res.meta.requestStatus === "fulfilled") toast.success("Profile updated!");
-    else toast.error(res.payload || "Update failed");
+    if (res.meta.requestStatus === "fulfilled") {
+      toast.success("Profile updated!");
+      setProfileForm({ name: user?.name || "", email: user?.email || "" });
+    } else toast.error(res.payload || "Update failed");
   };
 
   const handlePasswordChange = async (e) => {
@@ -55,82 +57,106 @@ export default function Profile() {
     });
   };
 
+  const roleVariant = user?.role === "recruiter" ? "info" : "default";
+
   return (
-    <div className="max-w-2xl mx-auto px-4 py-6 md:py-8 space-y-5">
-      <h1 className="text-2xl font-bold text-gray-800">My Profile</h1>
+    <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
+      <div className="flex justify-between items-center">
+        <h1 className="text-2xl font-bold text-gray-900">My Profile</h1>
+        <Badge variant={roleVariant} size="sm">{user?.role}</Badge>
+      </div>
 
       {/* Profile Card */}
-      <div className="bg-white rounded-xl shadow p-5">
-        <div className="flex flex-wrap items-center gap-4 mb-5">
-          <div className="w-14 h-14 rounded-full bg-gray-900 text-white flex items-center justify-center text-xl font-bold shrink-0">
+      <Card className="p-6">
+        <div className="flex flex-wrap items-center gap-4 mb-6">
+          <div className="w-16 h-16 rounded-full bg-gray-900 text-white flex items-center justify-center text-2xl font-bold shrink-0">
             {user?.name?.charAt(0).toUpperCase()}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="font-semibold text-gray-800 truncate">{user?.name}</p>
+            <p className="font-semibold text-gray-900 truncate">{user?.name}</p>
             <p className="text-gray-500 text-sm truncate">{user?.email}</p>
-            <span className="text-xs bg-blue-100 text-gray-900 px-2 py-0.5 rounded-full capitalize">{user?.role}</span>
+            {user?.resume && (
+              <a href={user.resume} target="_blank" rel="noopener noreferrer"
+                className="mt-2 text-sm text-gray-900 hover:underline inline-flex items-center gap-1">
+                View Resume →
+              </a>
+            )}
           </div>
-          {user?.resume && (
-            <a href={user.resume} target="_blank" rel="noreferrer"
-              className="text-sm text-gray-900 hover:underline">View Resume</a>
-          )}
         </div>
-        <form onSubmit={handleProfileUpdate} className="space-y-3">
-          <h3 className="font-semibold text-gray-700">Edit Profile</h3>
-          <input className={inputClass} placeholder="Full Name" value={profileForm.name}
-            onChange={e => setProfileForm({ ...profileForm, name: e.target.value })} required />
-          <input className={inputClass} type="email" placeholder="Email" value={profileForm.email}
-            onChange={e => setProfileForm({ ...profileForm, email: e.target.value })} required />
-          <button type="submit" disabled={loading}
-            className="w-full sm:w-auto bg-gray-900 text-white px-5 py-2 rounded-lg hover:bg-gray-900 text-sm disabled:opacity-50">
-            {loading ? "Saving..." : "Save Changes"}
-          </button>
-        </form>
-      </div>
 
-      {/* Change Password */}
-      <div className="bg-white rounded-xl shadow p-5">
-        <form onSubmit={handlePasswordChange} className="space-y-3">
-          <h3 className="font-semibold text-gray-700">Change Password</h3>
-          <input className={inputClass} type="password" placeholder="Current Password"
-            value={passwordForm.oldPassword}
-            onChange={e => setPasswordForm({ ...passwordForm, oldPassword: e.target.value })} required />
-          <input className={inputClass} type="password" placeholder="New Password (min 10 chars)"
-            value={passwordForm.newPassword}
-            onChange={e => setPasswordForm({ ...passwordForm, newPassword: e.target.value })} required />
-          <button type="submit" disabled={loading}
-            className="w-full sm:w-auto bg-gray-900 text-white px-5 py-2 rounded-lg hover:bg-gray-900 text-sm disabled:opacity-50">
-            {loading ? "Updating..." : "Update Password"}
-          </button>
+        <form onSubmit={handleProfileUpdate} className="space-y-3 mb-6">
+          <h3 className="font-semibold text-gray-700 mb-3">Edit Profile</h3>
+          <Input
+            label="Full Name"
+            value={profileForm.name}
+            onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
+            required
+          />
+          <Input
+            label="Email"
+            type="email"
+            value={profileForm.email}
+            onChange={(e) => setProfileForm({ ...profileForm, email: e.target.value })}
+            required
+          />
+          <Button type="submit" disabled={loading} className="w-full sm:w-auto">
+            {loading ? "Saving..." : "Save Changes"}
+          </Button>
         </form>
-      </div>
+
+        {/* Change Password */}
+        <form onSubmit={handlePasswordChange} className="space-y-3 mb-6 border-t border-gray-100 pt-6">
+          <h3 className="font-semibold text-gray-700 mb-3">Change Password</h3>
+          <Input
+            label="Current Password"
+            type="password"
+            value={passwordForm.oldPassword}
+            onChange={(e) => setPasswordForm({ ...passwordForm, oldPassword: e.target.value })}
+            required
+          />
+          <Input
+            label="New Password (min 10 chars)"
+            type="password"
+            value={passwordForm.newPassword}
+            onChange={(e) => setPasswordForm({ ...passwordForm, newPassword: e.target.value })}
+            required
+          />
+          <Button type="submit" disabled={loading} className="w-full sm:w-auto">
+            {loading ? "Updating..." : "Update Password"}
+          </Button>
+        </form>
+      </Card>
 
       {/* Update Resume */}
       {user?.role === "applicant" && (
-        <div className="bg-white rounded-xl shadow p-5">
+        <Card className="p-6">
           <form onSubmit={handleResumeUpdate} className="space-y-3">
-            <h3 className="font-semibold text-gray-700">Update Resume</h3>
-            <input type="file" accept=".pdf,.doc,.docx"
-              onChange={e => setResume(e.target.files[0])}
-              className="text-sm text-gray-500 w-full" required />
-            <button type="submit" disabled={loading}
-              className="w-full sm:w-auto bg-gray-900 text-white px-5 py-2 rounded-lg hover:bg-gray-900 text-sm disabled:opacity-50">
+            <h3 className="font-semibold text-gray-700 mb-3">Update Resume</h3>
+            <p className="text-sm text-gray-500 mb-3">
+              Upload a PDF resume to enable AI-powered job matching.
+            </p>
+            <input
+              type="file"
+              accept=".pdf,.doc,.docx"
+              onChange={(e) => setResume(e.target.files[0])}
+              className="w-full text-sm text-gray-500 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-gray-900"
+              required
+            />
+            <Button type="submit" disabled={loading} className="w-full sm:w-auto">
               {loading ? "Uploading..." : "Upload Resume"}
-            </button>
+            </Button>
           </form>
-        </div>
+        </Card>
       )}
 
       {/* Danger Zone */}
-      <div className="bg-white rounded-xl shadow p-5 border border-red-100">
+      <Card className="p-6 border border-red-100">
         <h3 className="font-semibold text-red-600 mb-2">Danger Zone</h3>
         <p className="text-gray-500 text-sm mb-4">Deleting your account is permanent and cannot be undone.</p>
-        <button onClick={handleDelete}
-          className="w-full sm:w-auto bg-red-500 text-white px-5 py-2 rounded-lg hover:bg-red-600 text-sm">
+        <Button onClick={handleDelete} variant="danger" className="w-full sm:w-auto">
           Delete Account
-        </button>
-      </div>
-
+        </Button>
+      </Card>
     </div>
   );
 }

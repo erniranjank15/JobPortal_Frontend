@@ -3,8 +3,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { registerUser } from "../features/auth/authThunk";
 import { useNavigate, Link } from "react-router-dom";
 import { toast } from "react-toastify";
-import Footer from "../components/Footer";
-
+import { Card } from "../components/ui/Card";
+import { Input } from "../components/ui/Input";
+import { Button } from "../components/ui/Button";
 
 export default function Register() {
   const dispatch = useDispatch();
@@ -27,45 +28,83 @@ export default function Register() {
     }
   };
 
-  const inputClass = "w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500";
-
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <form onSubmit={handleSubmit} className="bg-white p-8 rounded-xl shadow-md w-full max-w-md space-y-4">
-        <h2 className="text-2xl font-bold text-center text-gray-900">Register</h2>
-        <input className={inputClass} placeholder="Full Name" value={form.name}
-          onChange={e => setForm({ ...form, name: e.target.value })} required />
-        <input className={inputClass} type="email" placeholder="Email" value={form.email}
-          onChange={e => setForm({ ...form, email: e.target.value })} required />
-        <input className={inputClass} type="password" placeholder="Password (min 10 chars)" value={form.password}
-          onChange={e => setForm({ ...form, password: e.target.value })} required />
-        <select className={inputClass} value={form.role} onChange={e => setForm({ ...form, role: e.target.value })}>
-          <option value="applicant">Applicant</option>
-          <option value="recruiter">Recruiter</option>
-        </select>
-        {form.role === "applicant" && (
-          <div>
-            <label className="text-sm text-gray-700 block mb-1">Resume (PDF/DOC)</label>
-            <input type="file" accept=".pdf,.doc,.docx"
-              onChange={e => setResume(e.target.files[0])}
-              className="text-sm text-gray-900 w-full" required />
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
+      <Card className="p-8 w-full max-w-md shadow-lg">
+        <div className="text-center mb-8">
+          <div className="w-12 h-12 bg-gray-900 rounded-xl flex items-center justify-center text-white text-2xl mx-auto mb-4">
+            J
           </div>
-        )}
-        <button type="submit" disabled={loading}
-          className="w-full bg-gray-900 text-white py-2 rounded-lg hover:bg-gray-900 disabled:opacity-50">
-          {loading ? "Registering..." : "Register"}
-        </button>
-        <p className="text-center text-sm text-gray-500">
-          Already have an account? <Link to="/login" className="text-gray-900 hover:underline">Login</Link>
-        </p>
+          <h2 className="text-2xl font-bold text-gray-900">Create Account</h2>
+          <p className="text-gray-500 text-sm mt-2">Join thousands of professionals and companies</p>
+        </div>
 
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <Input
+            label="Full Name"
+            placeholder="John Doe"
+            value={form.name}
+            onChange={(e) => setForm({ ...form, name: e.target.value })}
+            required
+          />
+          <Input
+            label="Email"
+            type="email"
+            placeholder="you@company.com"
+            value={form.email}
+            onChange={(e) => setForm({ ...form, email: e.target.value })}
+            required
+          />
+          <Input
+            label="Password"
+            type="password"
+            placeholder="•••••••• (min 10 chars)"
+            value={form.password}
+            onChange={(e) => setForm({ ...form, password: e.target.value })}
+            required
+          />
+          <div>
+            <label className="form-label">Account Type</label>
+            <select
+              value={form.role}
+              onChange={(e) => setForm({ ...form, role: e.target.value })}
+              className="input w-full"
+            >
+              <option value="applicant">Applicant</option>
+              <option value="recruiter">Recruiter</option>
+            </select>
+          </div>
+          {form.role === "applicant" && (
+            <div>
+              <label className="form-label">Resume (PDF/DOC)</label>
+              <input
+                type="file"
+                accept=".pdf,.doc,.docx"
+                onChange={(e) => setResume(e.target.files[0])}
+                className="w-full text-sm text-gray-900 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-gray-900"
+                required
+              />
+              <p className="text-xs text-gray-500 mt-1">Your resume will be used for AI job matching</p>
+            </div>
+          )}
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full btn-primary py-3 text-base"
+          >
+            {loading ? "Creating account..." : "Create Account"}
+          </button>
+        </form>
 
-      
-      </form>
-
-
-    
+        <div className="mt-6 pt-6 border-t border-gray-100 text-center">
+          <p className="text-sm text-gray-500">
+            Already have an account?{" "}
+            <Link to="/login" className="text-gray-900 font-medium hover:underline">
+              Sign in
+            </Link>
+          </p>
+        </div>
+      </Card>
     </div>
-    
   );
 }

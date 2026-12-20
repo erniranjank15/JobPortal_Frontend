@@ -1,7 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { applyForJobThunk, getMyApplicationsThunk, getApplicationsForJobThunk, updateApplicationStatusThunk } from "./applnThunk.js";
+import { getJobRecommendationsThunk } from "./recommendationThunk.js";
 
-const initialState = { applications: [], loading: false, error: null };
+const initialState = { applications: [], recommendations: [], recommendationsLoading: false, recommendationsError: null, loading: false, error: null };
 
 const applicationSlice = createSlice({
     name: 'application',
@@ -27,7 +28,17 @@ const applicationSlice = createSlice({
                 const index = state.applications.findIndex(app => app._id === action.payload?._id);
                 if (index !== -1) state.applications[index] = action.payload;
             })
-            .addCase(updateApplicationStatusThunk.rejected, (state, action) => { state.loading = false; state.error = action.payload; });
+            .addCase(updateApplicationStatusThunk.rejected, (state, action) => { state.loading = false; state.error = action.payload; })
+
+            .addCase(getJobRecommendationsThunk.pending, (state) => { state.recommendationsLoading = true; state.recommendationsError = null; })
+            .addCase(getJobRecommendationsThunk.fulfilled, (state, action) => {
+                state.recommendationsLoading = false;
+                state.recommendations = action.payload?.recommendations ?? [];
+            })
+            .addCase(getJobRecommendationsThunk.rejected, (state, action) => {
+                state.recommendationsLoading = false;
+                state.recommendationsError = action.payload;
+            });
     }
 });
 

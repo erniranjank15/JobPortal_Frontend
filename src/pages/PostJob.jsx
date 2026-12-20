@@ -3,11 +3,11 @@ import { useDispatch, useSelector } from "react-redux";
 import { createJobThunk } from "../features/job/jobThunk";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import Footer from "../components/Footer";
+import { Card } from "../components/ui/Card";
+import { Input } from "../components/ui/Input";
+import { Button } from "../components/ui/Button";
 
-
-
-const inputClass = "w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900";
+const JOB_TYPES = ["Full-time", "Part-time", "Contract", "Internship"];
 
 export default function PostJob() {
   const dispatch = useDispatch();
@@ -30,33 +30,76 @@ export default function PostJob() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-8">
-      <h2 className="text-2xl font-bold text-gray-800 mb-6">Post a Job</h2>
-      <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow p-6 space-y-4">
-        <input className={inputClass} placeholder="Job Title" value={form.title}
-          onChange={e => setForm({ ...form, title: e.target.value })} required />
-        <input className={inputClass} placeholder="Company Name" value={form.company}
-          onChange={e => setForm({ ...form, company: e.target.value })} required />
-        <input className={inputClass} placeholder="Location" value={form.location}
-          onChange={e => setForm({ ...form, location: e.target.value })} required />
-        <textarea className={`${inputClass} h-28 resize-none`} placeholder="Job Description"
-          value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} required />
-        <input className={inputClass} placeholder="Skills (comma separated e.g. React, Node.js)"
-          value={form.skills} onChange={e => setForm({ ...form, skills: e.target.value })} required />
-        <input className={inputClass} placeholder="Salary (e.g. 5-8 LPA)" value={form.salary}
-          onChange={e => setForm({ ...form, salary: e.target.value })} />
-        <select className={inputClass} value={form.jobType} onChange={e => setForm({ ...form, jobType: e.target.value })}>
-          {["Full-time", "Part-time", "Contract", "Internship"].map(t => <option key={t}>{t}</option>)}
-        </select>
-        <button type="submit" disabled={loading}
-          className="w-full bg-gray-900 text-white py-2 rounded-lg hover:bg-gray-900 disabled:opacity-50 font-medium">
-          {loading ? "Posting..." : "Post Job"}
-        </button>
-      </form>
+    <div className="max-w-3xl mx-auto px-4 py-8">
+      <div className="mb-8">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2">Post a Job</h2>
+        <p className="text-gray-500">Create a new job listing to start receiving applications</p>
+      </div>
 
-
-
-     
+      <Card className="p-8 shadow-lg">
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <Input
+            label="Job Title"
+            placeholder="e.g. Senior React Developer"
+            value={form.title}
+            onChange={(e) => setForm({ ...form, title: e.target.value })}
+            required
+          />
+          <Input
+            label="Company Name"
+            placeholder="e.g. Tech Corp Inc."
+            value={form.company}
+            onChange={(e) => setForm({ ...form, company: e.target.value })}
+            required
+          />
+          <Input
+            label="Location"
+            placeholder="e.g. New York, NY or Remote"
+            value={form.location}
+            onChange={(e) => setForm({ ...form, location: e.target.value })}
+            required
+          />
+          <div>
+            <label className="form-label">Job Description</label>
+            <textarea
+              className="input h-32 resize-none"
+              placeholder="Describe the role, responsibilities, and requirements..."
+              value={form.description}
+              onChange={(e) => setForm({ ...form, description: e.target.value })}
+              required
+            />
+          </div>
+          <Input
+            label="Skills (comma separated)"
+            placeholder="e.g. React, Node.js, TypeScript, AWS"
+            value={form.skills}
+            onChange={(e) => setForm({ ...form, skills: e.target.value })}
+            required
+            helperText="Used for AI candidate matching"
+          />
+          <Input
+            label="Salary (optional)"
+            placeholder="e.g. 5-8 LPA or $80k-$120k"
+            value={form.salary}
+            onChange={(e) => setForm({ ...form, salary: e.target.value })}
+          />
+          <div>
+            <label className="form-label">Job Type</label>
+            <select
+              value={form.jobType}
+              onChange={(e) => setForm({ ...form, jobType: e.target.value })}
+              className="input w-full"
+            >
+              {JOB_TYPES.map((t) => (
+                <option key={t} value={t}>{t}</option>
+              ))}
+            </select>
+          </div>
+          <Button type="submit" variant="primary" size="lg" className="w-full" disabled={loading}>
+            {loading ? "Posting Job..." : "Post Job"}
+          </Button>
+        </form>
+      </Card>
     </div>
   );
 }
