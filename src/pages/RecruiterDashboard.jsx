@@ -52,7 +52,9 @@ function JobRow({ job, onDelete }) {
         toast.warning("AI recommendations unavailable.");
       }
     } catch (err) {
-      setError(typeof err === "string" ? err : "Failed to load applications");
+      const msg = typeof err === "string" ? err : "Failed to load applications";
+      setError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
       setRecLoading(false);
@@ -66,13 +68,11 @@ function JobRow({ job, onDelete }) {
         prev.map(app => app._id === applicationId ? { ...app, status } : app)
       );
       toast.success(`Applicant ${status}!`);
-    } catch {
-      toast.error("Failed to update status");
+    } catch (err) {
+      const msg = typeof err === "string" ? err : "Failed to update status";
+      toast.error(msg);
     }
   };
-
-  const formatVerdict = (verdict) =>
-    verdict?.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase()) || "N/A";
 
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
@@ -98,7 +98,7 @@ function JobRow({ job, onDelete }) {
             </button>
             <button
               onClick={toggleApplications}
-              className={`text-xs px-3 py-1.5 rounded hover:opacity-80 font-medium transition-colors ${open ? "bg-gray-900 text-white" : "bg-gray-900 text-white"}`}
+              className={`text-xs px-3 py-1.5 rounded hover:opacity-80 font-medium transition-colors ${open ? "bg-indigo-600 text-white" : "bg-gray-900 text-white"}`}
             >
               {open ? "Hide" : "View Applications"}
             </button>
@@ -136,56 +136,12 @@ function JobRow({ job, onDelete }) {
                         <div className="flex items-baseline gap-2 mb-2">
                           <p className="font-bold text-gray-900 text-sm">{app.applicant?.name}</p>
                           {ai && (
-                            <Badge
-                              variant={
-                                ai.verdict === "strong_match"
-                                  ? "success"
-                                  : ai.verdict === "partial_match"
-                                    ? "default"
-                                    : "danger"
-                              }
-                              size="sm"
-                            >
-                              {ai.matchScore}/100 · {formatVerdict(ai.verdict)}
+                            <Badge variant="info" size="sm">
+                              Match Score: {ai.matchScore}/100
                             </Badge>
                           )}
                         </div>
                         <p className="text-gray-500 text-xs mb-1">{app.applicant?.email}</p>
-                        {ai && (
-                          <>
-                            <div className="mt-2">
-                              <label className="text-xs text-gray-500 block mb-1">Match Score</label>
-                              <div className="flex items-center gap-2">
-                                <div className="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                                  <div
-                                    className="h-full bg-gray-900"
-                                    style={{ width: `${Math.max(0, Math.min(100, ai.matchScore))}%` }}
-                                  />
-                                </div>
-                                <span className="text-xs font-bold text-gray-900">{ai.matchScore}%</span>
-                              </div>
-                              <p className="text-xs text-gray-600 mt-1 leading-relaxed">
-                                {ai.reasoning}
-                              </p>
-                            </div>
-                            <div className="mt-3 flex flex-wrap gap-1.5">
-                              <span className="text-xs font-bold text-gray-700">Strengths:</span>
-                              {(ai.strengths || []).map((s, i) => (
-                                <span key={i} className="text-xs bg-blue-50 text-blue-700 px-2 py-0.5 rounded border border-blue-100 font-medium">
-                                  {s}
-                                </span>
-                              ))}
-                            </div>
-                            <div className="mt-2 flex flex-wrap gap-1.5">
-                              <span className="text-xs font-bold text-gray-700">Gaps:</span>
-                              {(ai.gaps || []).map((g, i) => (
-                                <span key={i} className="text-xs bg-red-50 text-red-700 px-2 py-0.5 rounded border border-red-100 font-medium">
-                                  {g}
-                                </span>
-                              ))}
-                            </div>
-                          </>
-                        )}
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
                         {app.applicant?.resume ? (

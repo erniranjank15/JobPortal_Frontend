@@ -21,7 +21,7 @@ export default function JobDetails() {
   useEffect(() => { dispatch(getJobByIdThunk(id)); }, [id]);
 
   const handleApply = async () => {
-    const res = await dispatch(applyForJobThunk({ jobId: id }));
+    const res = await dispatch(applyForJobThunk({ jobId: id, applicationData: {} }));
     if (res.meta.requestStatus === "fulfilled") {
       setApplied(true);
       toast.success("Application submitted successfully!");
@@ -84,7 +84,7 @@ export default function JobDetails() {
               <div className="mb-6 border-t border-gray-100 pt-6">
                 <h3 className="font-semibold text-gray-900 mb-3">Job Description</h3>
                 <div className="prose prose-sm max-w-none text-gray-600 leading-relaxed">
-                  {jobDetails.description.split("\n").map((para, i) => (
+                  {(jobDetails.description || "").split("\n").map((para, i) => (
                     <p key={i} className="mb-4">{para}</p>
                   ))}
                 </div>
