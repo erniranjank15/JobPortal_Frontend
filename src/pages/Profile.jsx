@@ -4,7 +4,6 @@ import { updateUserProfile, changeUserPassword, updateUserResume, deleteUserById
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { confirmToast } from "../components/ConfirmToast";
-import Footer from "../components/Footer";
 import { Card } from "../components/ui/Card";
 import { Input } from "../components/ui/Input";
 import { Button } from "../components/ui/Button";
@@ -60,7 +59,7 @@ export default function Profile() {
   const roleVariant = user?.role === "recruiter" ? "info" : "default";
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
+    <div className="flex-1 w-full max-w-3xl mx-auto px-4 py-8 space-y-6">
       <div className="flex justify-between items-center">
         <h1 className="text-2xl font-bold text-gray-900">My Profile</h1>
         <Badge variant={roleVariant} size="sm">{user?.role}</Badge>

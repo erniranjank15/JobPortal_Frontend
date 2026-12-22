@@ -45,7 +45,7 @@ export default function ResetPassword() {
 
   if (!tokenValid) {
     return (
-      <div className="min-h-screen flex flex-col justify-between bg-gray-50">
+      <div className="flex-1 flex flex-col justify-between bg-gray-50">
         <div className="flex-1 flex items-center justify-center p-4">
           <Card className="p-10 w-full max-w-md text-center shadow-lg">
             <span className="text-6xl mb-4">⚠</span>
@@ -63,7 +63,7 @@ export default function ResetPassword() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-gray-50">
+    <div className="flex-1 flex flex-col justify-between bg-gray-50">
       <div className="flex-1 flex items-center justify-center p-4">
         <Card className="p-8 w-full max-w-md shadow-lg">
           <div className="text-center mb-6">

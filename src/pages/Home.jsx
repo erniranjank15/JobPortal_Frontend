@@ -4,7 +4,6 @@ import { getAllJobsThunk } from "../features/job/jobThunk";
 import { useEffect } from "react";
 import JobCard from "../components/JobCard";
 import Loading from "../components/Loading";
-import Footer from "../components/Footer";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
 import { Badge } from "../components/ui/Badge";
@@ -33,7 +32,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="flex-1 bg-gray-50">
       {/* Hero */}
       <div className="relative bg-gray-900 text-white py-16 md:py-24 px-4 overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
@@ -115,7 +114,6 @@ export default function Home() {
         </div>
       )}
 
-      <Footer />
     </div>
   );
 }

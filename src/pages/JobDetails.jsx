@@ -5,7 +5,6 @@ import { getJobByIdThunk } from "../features/job/jobThunk";
 import { applyForJobThunk } from "../features/application/applnThunk";
 import Loading from "../components/Loading";
 import { toast } from "react-toastify";
-import { Footer } from "../components/Footer";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
 import { Badge } from "../components/ui/Badge";
@@ -38,7 +37,7 @@ export default function JobDetails() {
 
   if (loading) return <Loading />;
   if (!jobDetails) return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+    <div className="flex-1 flex items-center justify-center bg-gray-50 py-20">
       <Card className="p-10 text-center max-w-md mx-auto">
         <span className="text-6xl mb-4">⚠</span>
         <h3 className="text-xl font-bold text-gray-900 mb-2">Job not found</h3>
@@ -51,7 +50,7 @@ export default function JobDetails() {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8 px-4">
+    <div className="flex-1 bg-gray-50 py-8 px-4">
       <div className="max-w-5xl mx-auto">
         <nav className="flex items-center gap-2 mb-6">
           <Link to="/jobs" className="text-sm text-gray-500 hover:text-gray-900 flex items-center gap-1">
@@ -180,7 +179,6 @@ export default function JobDetails() {
         </div>
       </div>
 
-      <Footer />
     </div>
   );
 }

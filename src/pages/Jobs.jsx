@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { getAllJobsThunk, searchJobThunk } from "../features/job/jobThunk";
 import JobCard from "../components/JobCard";
 import Loading from "../components/Loading";
-import Footer from "../components/Footer";
 import { Button } from "../components/ui/Button";
 import { Input } from "../components/ui/Input";
 import { Badge } from "../components/ui/Badge";
@@ -38,7 +37,7 @@ export default function Jobs() {
   });
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="flex-1 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 py-8 md:py-12">
         <div className="mb-10">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Find Your Next Opportunity</h1>
@@ -145,7 +144,6 @@ export default function Jobs() {
           </div>
         )}
       </div>
-      <Footer />
     </div>
   );
 }

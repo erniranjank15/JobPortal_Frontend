@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { fetchCurrentUser } from './features/auth/authThunk.js'
 import Navbar from './components/Navbar.jsx'
+import Footer from './components/Footer.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
@@ -29,11 +30,13 @@ function App() {
 
   return (
     <BrowserRouter>
-      <Navbar />
-      <div className="flex">
-        <Sidebar />
-        <div className="flex-1">
-          <Routes>
+      <div className="min-h-screen flex flex-col">
+        <Navbar />
+        <div className="flex flex-1">
+          <Sidebar />
+          <div className="flex-1 flex flex-col min-w-0">
+            <main className="flex-1 flex flex-col">
+              <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
@@ -57,7 +60,10 @@ function App() {
             <Route path="/edit-job/:id" element={
               <ProtectedRoute role="recruiter"><EditJob /></ProtectedRoute>
             } />
-          </Routes>
+              </Routes>
+            </main>
+            <Footer />
+          </div>
         </div>
       </div>
       <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} pauseOnHover />

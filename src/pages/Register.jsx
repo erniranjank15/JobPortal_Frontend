@@ -29,7 +29,7 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
+    <div className="flex-1 flex items-center justify-center bg-gray-50 p-4">
       <Card className="p-8 w-full max-w-md shadow-lg">
         <div className="text-center mb-8">
           <div className="w-12 h-12 bg-gray-900 rounded-xl flex items-center justify-center text-white text-2xl mx-auto mb-4">

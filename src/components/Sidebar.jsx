@@ -23,7 +23,7 @@ export default function Sidebar() {
   const links = user.role === "recruiter" ? recruiterLinks : applicantLinks;
 
   return (
-    <aside className="w-52 min-h-screen bg-white border-r px-3 py-6 hidden md:block">
+    <aside className="w-52 shrink-0 bg-white border-r px-3 py-6 hidden md:block">
       <p className="text-xs text-gray-400 uppercase font-semibold px-4 mb-3">Menu</p>
       <nav className="space-y-1">
         {links.map(({ to, label }) => (

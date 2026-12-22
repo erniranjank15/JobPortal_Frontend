@@ -7,7 +7,6 @@ import { Link, useNavigate } from "react-router-dom";
 import Loading from "../components/Loading";
 import { toast } from "react-toastify";
 import { confirmToast } from "../components/ConfirmToast";
-import Footer from "../components/Footer";
 import { Card } from "../components/ui/Card";
 import { Badge } from "../components/ui/Badge";
 import { Button } from "../components/ui/Button";
@@ -216,7 +215,7 @@ export default function RecruiterDashboard() {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8 px-4">
+    <div className="flex-1 bg-gray-50 py-8 px-4">
       <div className="max-w-5xl mx-auto">
         <div className="mb-8">
           <div className="flex flex-wrap justify-between items-end gap-4">
@@ -312,7 +311,6 @@ export default function RecruiterDashboard() {
           </div>
         )}
       </div>
-      <Footer />
     </div>
   );
 }

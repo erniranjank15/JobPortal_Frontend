@@ -4,7 +4,6 @@ import { getMyApplicationsThunk } from "../features/application/applnThunk";
 import { fetchCurrentUser } from "../features/auth/authThunk";
 import Loading from "../components/Loading";
 import { Link } from "react-router-dom";
-import Footer from "../components/Footer";
 import { Card } from "../components/ui/Card";
 import { Badge } from "../components/ui/Badge";
 import { Button } from "../components/ui/Button";
@@ -32,7 +31,7 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8 px-4">
+    <div className="flex-1 bg-gray-50 py-8 px-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-8">
@@ -142,7 +141,6 @@ export default function Dashboard() {
           </div>
         )}
       </div>
-      <Footer />
     </div>
   );
 }
