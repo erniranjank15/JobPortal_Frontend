@@ -32,6 +32,9 @@ function JobRow({ job, onDelete }) {
       const data = res.data?.data ?? res.data ?? [];
       const apps = Array.isArray(data) ? data : [];
       setApplications(apps);
+      setLoading(false);
+
+      if (apps.length === 0) return;
 
       setRecLoading(true);
       try {
@@ -48,7 +51,7 @@ function JobRow({ job, onDelete }) {
         setAiFetched(true);
       } catch (recErr) {
         console.error("AI recommendations failed:", recErr);
-        toast.warning("AI recommendations unavailable.");
+        toast.warning(typeof recErr === "string" ? recErr : "AI recommendations unavailable.");
       }
     } catch (err) {
       const msg = typeof err === "string" ? err : "Failed to load applications";
@@ -115,8 +118,8 @@ function JobRow({ job, onDelete }) {
 
       {open && (
         <div className="border-t border-gray-100 px-5 pb-5 pt-4 bg-gray-50">
-          {loading || recLoading ? (
-            <p className="text-sm text-gray-500 text-center py-6 animate-pulse">Loading applications & AI scores...</p>
+          {loading ? (
+            <p className="text-sm text-gray-500 text-center py-6 animate-pulse">Loading applications...</p>
           ) : error ? (
             <p className="text-sm text-red-500 text-center py-6">{error}</p>
           ) : applications.length === 0 ? (
@@ -124,7 +127,7 @@ function JobRow({ job, onDelete }) {
           ) : (
             <>
               <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
-                {aiFetched ? "AI-ranked candidates" : "Applications"}
+                {recLoading ? "Calculating AI scores..." : aiFetched ? "AI-ranked candidates" : "Applications"}
               </p>
               <div className="space-y-3">
                 {applications.map((app) => {
